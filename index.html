@@ -6,91 +6,129 @@
 <title>好きなRiJの回アドカレ 2026</title>
 <style>
   :root {
-    --bg: #faf7f2;
-    --card: #ffffff;
-    --text: #2b2b2b;
-    --sub: #777;
-    --accent: #d9534f;
-    --line: #e8e2d8;
+    --text: #1f3a37;
+    --sub: #55807a;
+    --teal-deep: #1d6f68;
+    --gold: #c9a84c;
+    --gold-light: #ead58b;
+    --gold-dark: #a8832f;
+    --card: rgba(255, 255, 255, 0.78);
+    --line: rgba(201, 168, 76, 0.6);
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--bg);
     color: var(--text);
     font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
-    line-height: 1.8;
+    line-height: 1.85;
+    /* 参考写真のターコイズ〜ミントのにじみ */
+    background:
+      radial-gradient(60% 40% at 18% 8%,  #dff3ee 0%, transparent 70%),
+      radial-gradient(50% 38% at 88% 30%, #62bcab 0%, transparent 70%),
+      radial-gradient(60% 45% at 12% 68%, #93d2c6 0%, transparent 70%),
+      radial-gradient(50% 40% at 92% 92%, #3f9f93 0%, transparent 70%),
+      #bfe3dc;
+    background-attachment: fixed;
+    min-height: 100vh;
   }
+  /* 金色の筋(背景の飾り) */
+  svg.veins {
+    position: fixed; inset: 0;
+    width: 100%; height: 100%;
+    z-index: -1; pointer-events: none;
+  }
+  svg.veins path { fill: none; stroke: var(--gold); stroke-width: 1.4; opacity: 0.55; stroke-linecap: round; }
+  svg.veins circle { fill: var(--gold-light); opacity: 0.7; }
+
   .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 80px; }
-  header h1 { font-size: 1.5rem; margin: 0 0 4px; }
-  header p { margin: 0 0 16px; color: var(--sub); font-size: 0.9rem; }
+  header h1 { font-size: 1.6rem; margin: 0 0 4px; color: #17504a; letter-spacing: 0.02em; }
+  header p.sub { margin: 0 0 16px; color: #2f6a63; font-size: 0.9rem; }
+
+  .card {
+    background: var(--card);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(29, 111, 104, 0.12);
+  }
+
+  .intro { padding: 14px 20px; margin-bottom: 18px; font-size: 0.95rem; }
+  .intro p { margin: 0 0 6px; }
+  .intro p:last-child { margin-bottom: 0; }
 
   /* もくじ */
-  nav.toc {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 12px 16px;
-    margin-bottom: 24px;
-    position: sticky;
-    top: 8px;
-    z-index: 10;
-  }
+  nav.toc { padding: 12px 16px; margin-bottom: 24px; z-index: 10; }
   nav.toc h2 { font-size: 0.85rem; margin: 0 0 8px; color: var(--sub); }
-  nav.toc ol {
-    list-style: none; margin: 0; padding: 0;
-    display: flex; flex-wrap: wrap; gap: 6px;
-  }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
   nav.toc a {
-    display: inline-block;
-    min-width: 2.4em; text-align: center;
+    display: inline-block; min-width: 2.4em; text-align: center;
     padding: 2px 8px;
+    background: rgba(255, 255, 255, 0.65);
     border: 1px solid var(--line);
     border-radius: 999px;
-    color: var(--text);
-    text-decoration: none;
-    font-size: 0.85rem;
+    color: var(--teal-deep);
+    text-decoration: none; font-size: 0.85rem;
   }
-  nav.toc a:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  nav.toc a:hover {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    color: #25483f; border-color: var(--gold-dark);
+  }
+  @media (min-width: 700px) {
+    nav.toc { position: sticky; top: 8px; }
+  }
 
   /* 各日の記事 */
-  article.day {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 16px 20px;
-    margin-bottom: 16px;
-    scroll-margin-top: 90px; /* もくじで隠れないように */
-  }
+  article.day { padding: 16px 20px; margin-bottom: 16px; scroll-margin-top: 12px; }
+  @media (min-width: 700px) { article.day { scroll-margin-top: 110px; } }
+  article.day h3 { font-size: 1.1rem; margin: 0 0 8px; color: #17504a; }
   article.day .no {
-    display: inline-block;
-    background: var(--accent); color: #fff;
-    border-radius: 6px; padding: 0 10px;
+    display: inline-block; min-width: 2em; text-align: center;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: #25483f;
+    border-radius: 8px; padding: 0 10px;
     font-weight: bold; margin-right: 8px;
   }
-  article.day h3 { font-size: 1.1rem; margin: 0 0 8px; }
-  article.day .date { color: var(--sub); font-size: 0.8rem; margin-left: 4px; }
+  article.day .date { color: var(--sub); font-size: 0.8rem; margin-left: 6px; font-weight: normal; }
   article.day p { margin: 0 0 8px; white-space: pre-wrap; }
-  article.day a.link { word-break: break-all; font-size: 0.9rem; }
+  article.day a.link { color: var(--teal-deep); word-break: break-all; font-size: 0.9rem; }
+  article.day p.after { margin-top: 8px; }
+  article.outro { border-color: var(--gold-dark); box-shadow: 0 4px 22px rgba(168, 131, 47, 0.25); }
 
   .notice {
-    background: #fff3cd; border: 1px solid #ffe69c;
+    background: rgba(255, 255, 255, 0.8); border: 1px solid var(--gold);
     border-radius: 8px; padding: 8px 12px; margin-bottom: 16px; font-size: 0.85rem;
   }
-  .empty { text-align: center; color: var(--sub); padding: 40px 0; }
+  .empty { text-align: center; color: #2f6a63; padding: 40px 0; }
   .totop { text-align: right; font-size: 0.8rem; }
   .totop a { color: var(--sub); }
 </style>
 </head>
 <body>
+
+<!-- 背景の金の筋 -->
+<svg class="veins" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path d="M-10 60 C60 20, 120 90, 190 40 S330 10, 410 70"/>
+  <path d="M-10 250 C50 210, 110 300, 190 240 S300 170, 410 230"/>
+  <path d="M-10 470 C70 430, 130 520, 210 450 S340 400, 410 470"/>
+  <path d="M-10 690 C60 650, 140 740, 220 680 S340 620, 410 700"/>
+  <circle cx="60" cy="48" r="2"/><circle cx="170" cy="56" r="1.6"/><circle cx="300" cy="22" r="2.2"/>
+  <circle cx="90" cy="236" r="1.8"/><circle cx="250" cy="208" r="2"/><circle cx="350" cy="236" r="1.5"/>
+  <circle cx="120" cy="456" r="2"/><circle cx="270" cy="430" r="1.6"/><circle cx="380" cy="462" r="2"/>
+  <circle cx="80" cy="696" r="1.8"/><circle cx="220" cy="684" r="2.2"/><circle cx="330" cy="650" r="1.6"/>
+</svg>
+
 <div class="wrap">
   <header>
     <h1 id="top">好きなRiJの回アドカレ 2026</h1>
-    <p>12/1〜12/25 毎日1本ずつ増えます。新しい回が上に追加されます。</p>
+    <p class="sub">12/1〜12/25 毎日1本ずつ増えます。新しい回が上に追加されます。</p>
   </header>
 
+  <section class="card intro" id="intro"></section>
+
   <div id="notice"></div>
-  <nav class="toc" id="toc" hidden>
+  <nav class="card toc" id="toc" hidden>
     <h2>もくじ(タップでジャンプ)</h2>
     <ol id="tocList"></ol>
   </nav>
@@ -103,37 +141,126 @@
    day  : 何日目か(1〜25)
    title: 見出し
    text : 短文(改行はそのまま反映されます)
-   url  : 動画などのURL
+   url  : 動画などのURL(なければ "" )
+   after: URLのあとに出す一文(なければ省略)
    ============================================================ */
 const START = { year: 2026, month: 12, day: 1 };  // 1日目の日付
 
-const ENTRIES = [
-  { day: 1,  title: "仮タイトル1",  text: "ここに短文が入ります。(仮)", url: "https://example.com/1" },
-  { day: 2,  title: "仮タイトル2",  text: "ここに短文が入ります。(仮)", url: "https://example.com/2" },
-  { day: 3,  title: "仮タイトル3",  text: "ここに短文が入ります。(仮)", url: "https://example.com/3" },
-  { day: 4,  title: "仮タイトル4",  text: "ここに短文が入ります。(仮)", url: "https://example.com/4" },
-  { day: 5,  title: "仮タイトル5",  text: "ここに短文が入ります。(仮)", url: "https://example.com/5" },
-  { day: 6,  title: "仮タイトル6",  text: "ここに短文が入ります。(仮)", url: "https://example.com/6" },
-  { day: 7,  title: "仮タイトル7",  text: "ここに短文が入ります。(仮)", url: "https://example.com/7" },
-  { day: 8,  title: "仮タイトル8",  text: "ここに短文が入ります。(仮)", url: "https://example.com/8" },
-  { day: 9,  title: "仮タイトル9",  text: "ここに短文が入ります。(仮)", url: "https://example.com/9" },
-  { day: 10, title: "仮タイトル10", text: "ここに短文が入ります。(仮)", url: "https://example.com/10" },
-  { day: 11, title: "仮タイトル11", text: "ここに短文が入ります。(仮)", url: "https://example.com/11" },
-  { day: 12, title: "仮タイトル12", text: "ここに短文が入ります。(仮)", url: "https://example.com/12" },
-  { day: 13, title: "仮タイトル13", text: "ここに短文が入ります。(仮)", url: "https://example.com/13" },
-  { day: 14, title: "仮タイトル14", text: "ここに短文が入ります。(仮)", url: "https://example.com/14" },
-  { day: 15, title: "仮タイトル15", text: "ここに短文が入ります。(仮)", url: "https://example.com/15" },
-  { day: 16, title: "仮タイトル16", text: "ここに短文が入ります。(仮)", url: "https://example.com/16" },
-  { day: 17, title: "仮タイトル17", text: "ここに短文が入ります。(仮)", url: "https://example.com/17" },
-  { day: 18, title: "仮タイトル18", text: "ここに短文が入ります。(仮)", url: "https://example.com/18" },
-  { day: 19, title: "仮タイトル19", text: "ここに短文が入ります。(仮)", url: "https://example.com/19" },
-  { day: 20, title: "仮タイトル20", text: "ここに短文が入ります。(仮)", url: "https://example.com/20" },
-  { day: 21, title: "仮タイトル21", text: "ここに短文が入ります。(仮)", url: "https://example.com/21" },
-  { day: 22, title: "仮タイトル22", text: "ここに短文が入ります。(仮)", url: "https://example.com/22" },
-  { day: 23, title: "仮タイトル23", text: "ここに短文が入ります。(仮)", url: "https://example.com/23" },
-  { day: 24, title: "仮タイトル24", text: "ここに短文が入ります。(仮)", url: "https://example.com/24" },
-  { day: 25, title: "仮タイトル25", text: "ここに短文が入ります。(仮)", url: "https://example.com/25" },
+// ページ上部のあいさつ
+const INTRO = [
+  `主に作業用BGMとしてかけてるので長尺が多い`,
+  `任天堂関連は自分がやれてないのもあってあんま見てないごめん`,
+  `RiJ2026冬開催当日まで、こちらに紹介した過去動画を見ながら気持ちを高めていこうではないか。`,
 ];
+
+const ENTRIES = [
+  { day: 1, title: `風のクロノア2`,
+    text: `私が最初にRiJを認識した回。\nこの頃(第二回開催)のRiJはまだ個人配信の雰囲気が強くてそんなかんじの走者もちらほらいたのだが、この回の三人はガチでクロノアが好きでガチでクロノアがうまかったし、喋りも非常〜にクロノア愛にあふれていた。そういう意味でここからRiJに触れられたのは幸運だった。なんかひとりいつのまにかケモノVになっていたが……`,
+    url: `https://m.youtube.com/watch?v=lj6a_AXE1CA`,
+    after: `当時は配信も手探りだったのでちょっと接続が悪く、黒画面も多いが、楽しいのでぜひ。` },
+
+  { day: 2, title: `クロノトリガー`,
+    text: `RiJ2021冬のトップバッター。\nにも関わらず走りが上手い！小ネタ解説が上手い！すり抜けが上手い！！！素晴らしい走り出し。\nフレーム技すり抜けが連発するところ好き。TAS技を人力でやるんじゃないよ。(ほめことば)`,
+    url: `https://m.youtube.com/watch?v=mI7sEwlIM0I&t=9977s` },
+
+  { day: 3, title: `FF10`,
+    text: `長時間の深夜ラジオ枠。走者解説ともに9時間喋り続けているが、スキップ不可ムービーで適宜休憩を入れてくれるのでこちらも安心。\nというか始終物腰が丁寧で安心感がすごい。\n走者解説から「このシーン好きなんですよね」が出るRTAは名作。\n7時間乱数調整を微調整しつつ維持するのはさすがに狂気だよ……`,
+    url: `` },
+
+  { day: 4, title: `ドラクエ4`,
+    text: `信じられない技！できちゃった走者！応募する走者！！本番で20分間トークで場をつなぐ解説！\nあと10回であきらめましょう、そう言った直後に成功するのはさすがに大感動なのでぜひ頭から成功するところまで見てほしい。その後のムチャクチャな進行も始終面白い。`,
+    url: `` },
+
+  { day: 5, title: `街へいこうよどうぶつの森`,
+    text: `2019年、RiJが最初に大きく話題になった回。これ以降インタビュー記事が増えたなって印象。なんだよハイスピードスローライフって……\n地味に走者方の誕生日被りが判明するシーンもある。そんなことあるんだ。(おめでとう！)`,
+    url: `` },
+
+  { day: 6, title: `ゼノギアス`,
+    text: `長時間ラジオ枠。ゲームの裏話にかなり突っ込んでくれて大変よろしい\n終盤に突然発生した新しいバグにもめげず完走する姿は必見。他にも知らんそんなの……というゲーム内外の知識がどんどん出てくるのでゼノギアスが好きな方はぜひ観てほしい。\nいいゲームだよね……\nいい……`,
+    url: `` },
+
+  { day: 7, title: `ジオゲッサー`,
+    text: `ハイスピード特定ライフ！！\n写真ひとつで恐ろしく狭い範囲の地域が割り出せる恐怖をみんなも味わおう。\n国外編は知らん知識がドカドカ出てくるのも見どころ。ポールや標識って世界共通じゃないんだね……`,
+    url: `` },
+
+  { day: 8, title: `FF10-2`,
+    text: `走者解説が主人公からめちゃくちゃに説教を食らう神回。劇中の言葉がRTA走者にそんなに刺さることあるんだ……`,
+    url: `` },
+
+  { day: 9, title: `ブレスオブファイア5`,
+    text: `我らがRiJの主催もかさんがバックアップとして急遽走った回。信じられない低確率を引きまくりながらも凄まじい辛勝を遂げるのはもう"持ってる"としか思えない。短めなのでサクッと観るのもアリ。`,
+    url: `` },
+
+  { day: 10, title: `ドラクエ8`,
+    text: `ヤンガスが壁をすり抜け異空間を走り回るとあら不思議、目的地に到着しているのである！ 誰が言ったか空も海も大地。\nこちらも長時間のため深夜ラジオ枠。のんびり聴けてよろしい。`,
+    url: `` },
+
+  { day: 11, title: `P4G`,
+    text: `深夜ラジオ枠。 終盤の(RTA的に)激ヤバ展開について「このゲームってほんっとーーーに最高でぇ……」と言いながら再挑戦する姿は涙なしには見られない。あんなに長時間プレイしてあの仕打ちなのに、走者解説ともに暴言が出ないのがすごく好き。`,
+    url: `` },
+
+  { day: 12, title: `ゼルダの伝説 風のオカリナ`,
+    text: `スマブラのお試しプレイは5分しかない！ならば5分でクリアしちゃおう。\n5分で！！！！？？？？\n時オカRTAは総じて狂気であるが(ほめことば)、5分以内でスタッフロールはさすがに理解を越えすぎ。しかも4人並走なので同時に4回クリアされている。もう何？`,
+    url: `` },
+
+  { day: 13, title: `ときめきメモリアル`,
+    text: `ノイローゼを維持して容姿1桁で効率よく誘いに断られよう！！！\n藤崎詩織を攻略するための青春最速工程を走るわけだが、その道中があまりにも奇行に満ち満ちており見ごたえがすごい。\n走者の詩織愛およびときメモ愛があるのも大変良い。\n実はバックアップ枠だったのでこれがRiJにお披露目されない可能性もあった。見られてよかった。`,
+    url: `` },
+
+  { day: 14, title: `ノットトレジャーハンター`,
+    text: `なんでこのゲームを走ろうと思ったんですか？？？ あまりにもユニークゲーム(走者談)。\n池田秀一や今は亡き塩沢兼人の珍演技も聴けてお得。みんなで明るく笑って見るタイプのRTA。`,
+    url: `` },
+
+  { day: 15, title: `パリズチェイス`,
+    text: `ナイスセーヌ！！！！！\n\n……レースゲームでありながら「ライバルの車をセーヌ川に突き落とせる」仕様のため、車を落とすたびにナイスセーヌとコールしていたRTA。\n走者はこれを流行らせに来ました！と宣言しており、実際これ以降のRiJでは何かを突き落とすたびにナイスセーヌのコメントであふれることになった。`,
+    url: `` },
+
+  { day: 16, title: `電車でD`,
+    text: `笑いすぎて過呼吸なりかけた。これはそもそものゲームがオモロすぎる。\nちなみに地名が大阪すぎてそこでも面白かった。知ってる駅で夜な夜な複線ドリフトが行われていたなんて……\n観客席で(とよまな氏が自主的に)吊革を持っており、ゲーム内の電車に合わせて揺れているのがじわじわくるのでぜひでかい画面で観客席を見てほしい。`,
+    url: `` },
+
+  { day: 17, title: `ファイナルソード`,
+    text: `ユニークゲームゾーンの雄。脱力感があふれながらも目を離せない珍妙なワードが続々登場。`,
+    url: `` },
+
+  { day: 18, title: `そろそろ寿司を食べないと死ぬぜ！`,
+    text: `RiJに出たことで知った作品シリーズ。(そう言うとユニークゲームゾーンは大概そうなのだが……)\n勢いのある作品だけに解説も非常〜に勢いが良い。この文量をあのスピードで喋れるその滑舌すごくないですか？`,
+    url: `` },
+
+  { day: 19, title: `FF7インターナショナル`,
+    text: `そんな終わり方するの！？`,
+    url: `` },
+
+  { day: 20, title: `テイルズオブシンフォニア`,
+    text: `深夜ラジオ枠。悲しきRTAマシーンになってしまったァーーーッ！の元ネタはここ。解説さんのものすごいテイルズ愛にあふれており聞いてて大変楽しい。\nトークテーマ抽選箱をご用意してそれぞれに延々喋れるのってすごいことだと思うんですよね`,
+    url: `` },
+
+  { day: 21, title: `リングフィットアドベンチャー`,
+    text: `RiJ同時視聴者数が18万人に到達した回。いまだに破られてないっぽい。\n凄まじい精度で撃たれるリングコンのプッシュは必見。解説に元アナウンサーを連れてきているのも良さに拍車をかけている。`,
+    url: `` },
+
+  { day: 22, title: `ピカチュウげんきでチュウ`,
+    text: `大好き 大好き 大好き 大嫌い(抑揚ゼロ)\n走りのために無の声を投げ続ける走者のシュールな映像は必見。`,
+    url: `` },
+
+  { day: 23, title: `ダンスダンスレボリューション スーパーノヴァ`,
+    text: `いわゆるショーケース枠なのだが解説のゆうだいさんと〇〇さんの喋りがとにかく勢いがあり面白い。ここから解説のゆうだいさんのファンになりました。\n陣内智則のコントに出てきそうな珍妙無茶振りお題を捌いていく走者は本当に人間なのか？？ 信じられないお題とクリアしていくヤバい画面をぜひ見届けてほしい。\nちなみにゆうだいさんは「ソロで解説しながらDDR」とかいう化け物回もある。怖い。(ほめことば)`,
+    url: `` },
+
+  { day: 24, title: `サイレントヒル`,
+    text: `合唱%、良すぎる。`,
+    url: `` },
+
+  { day: 25, title: `ゼルダの伝説 ブレスオブザワイルド`,
+    text: `ゼル伝はRTAの花形だと個人的に思っているのだが、こちらは走者たちすべての叡智の結集たるランが見られるスーパースピードプレイ。\nブレワイは数回登場しているが、出場するたびに新しい技術が見られ、オフラインアップデートに事欠かない。世界は広いぜ……`,
+    url: `` },
+];
+
+// 25日目に一緒に出る「おわりに」
+const OUTRO = {
+  title: `おわりに`,
+  text: `好きな回をえんえん書くだけのシンプル雑アドカレでございました。一回やってみたかったんだよな、アドカレってやつを……\n他にもまだまだたくさん面白い回はあるのですが、それは君の目で確かみてみろということでね。\n\nそしてRiJ2026冬の開幕おめでとうございます！！！\n毎夏毎冬の楽しみになっております。\n運営走者解説ほか皆々様のグッドラックを祈っております！！`,
+};
 
 /* ============================================================
    ここから下は仕組み(触らなくてOK)
@@ -143,7 +270,7 @@ const ENTRIES = [
   const previewAll = params.get("preview") === "all";   // ?preview=all で全日表示
   const fakeDate = params.get("date");                  // ?date=2026-12-10 で日付を仮指定
 
-  // 「今日」を決める(日付の時刻部分は切り捨てる)
+  // 「今日」を決める(時刻は切り捨てる)
   let today = new Date();
   if (fakeDate && /^\d{4}-\d{2}-\d{2}$/.test(fakeDate)) {
     const [y, m, d] = fakeDate.split("-").map(Number);
@@ -152,14 +279,20 @@ const ENTRIES = [
   today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
 
   const start = new Date(START.year, START.month - 1, START.day);
-
-  // 各日の公開日 = START + (day-1)日
   function dateOf(day) {
     return new Date(start.getFullYear(), start.getMonth(), start.getDate() + day - 1);
   }
   function fmt(d) { return (d.getMonth() + 1) + "/" + d.getDate(); }
 
-  // 公開済みの記事だけ、新しい順(25→1)に並べる
+  // あいさつ
+  const intro = document.getElementById("intro");
+  INTRO.forEach(t => {
+    const p = document.createElement("p");
+    p.textContent = t;
+    intro.appendChild(p);
+  });
+
+  // 公開済みの記事だけ、新しい順に
   const visible = ENTRIES
     .filter(e => previewAll || dateOf(e.day) <= today)
     .sort((a, b) => b.day - a.day);
@@ -188,44 +321,52 @@ const ENTRIES = [
 
   toc.hidden = false;
 
-  visible.forEach(e => {
-    // もくじの項目
+  function addToc(id, label) {
     const li = document.createElement("li");
     const a = document.createElement("a");
-    a.href = "#day" + e.day;
-    a.textContent = e.day;
+    a.href = "#" + id;
+    a.textContent = label;
     li.appendChild(a);
     tocList.appendChild(li);
+  }
 
-    // 記事カード
+  function addCard(opts) {
     const art = document.createElement("article");
-    art.className = "day";
-    art.id = "day" + e.day;
+    art.className = "card day" + (opts.outro ? " outro" : "");
+    art.id = opts.id;
 
     const h = document.createElement("h3");
     const no = document.createElement("span");
     no.className = "no";
-    no.textContent = e.day;
+    no.textContent = opts.badge;
     h.appendChild(no);
-    h.appendChild(document.createTextNode(e.title));
-    const dt = document.createElement("span");
-    dt.className = "date";
-    dt.textContent = fmt(dateOf(e.day));
-    h.appendChild(dt);
+    h.appendChild(document.createTextNode(opts.title));
+    if (opts.date) {
+      const dt = document.createElement("span");
+      dt.className = "date";
+      dt.textContent = opts.date;
+      h.appendChild(dt);
+    }
     art.appendChild(h);
 
     const p = document.createElement("p");
-    p.textContent = e.text;
+    p.textContent = opts.text;
     art.appendChild(p);
 
-    if (e.url) {
+    if (opts.url) {
       const l = document.createElement("a");
       l.className = "link";
-      l.href = e.url;
+      l.href = opts.url;
       l.target = "_blank";
       l.rel = "noopener noreferrer";
-      l.textContent = e.url;
+      l.textContent = opts.url;
       art.appendChild(l);
+    }
+    if (opts.after) {
+      const p2 = document.createElement("p");
+      p2.className = "after";
+      p2.textContent = opts.after;
+      art.appendChild(p2);
     }
 
     const top = document.createElement("div");
@@ -237,6 +378,20 @@ const ENTRIES = [
     art.appendChild(top);
 
     list.appendChild(art);
+  }
+
+  // 25日目まで公開されたら「おわりに」を一番上に出す
+  if (visible.some(e => e.day === 25)) {
+    addToc("outro", "終");
+    addCard({ id: "outro", badge: "終", title: OUTRO.title, text: OUTRO.text, outro: true });
+  }
+
+  visible.forEach(e => {
+    addToc("day" + e.day, e.day);
+    addCard({
+      id: "day" + e.day, badge: e.day, title: e.title,
+      date: fmt(dateOf(e.day)), text: e.text, url: e.url, after: e.after,
+    });
   });
 })();
 </script>
