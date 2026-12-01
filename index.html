@@ -92,7 +92,8 @@
   }
   article.day .date { color: var(--sub); font-size: 0.8rem; margin-left: 6px; font-weight: normal; }
   article.day p { margin: 0 0 8px; white-space: pre-wrap; }
-  article.day a.link { color: var(--teal-deep); word-break: break-all; font-size: 0.9rem; }
+  article.day .linkrow { margin: 0 0 8px; font-size: 0.9rem; word-break: break-all; }
+  article.day a.link { color: var(--teal-deep); }
   article.day p.after { margin-top: 8px; }
   article.outro { border-color: var(--gold-dark); box-shadow: 0 4px 22px rgba(168, 131, 47, 0.25); }
 
@@ -140,9 +141,12 @@
    ★ ここを書き換えるだけで中身が変わります ★
    day  : 何日目か(1〜25)
    title: 見出し
-   text : 短文(改行はそのまま反映されます)
+   text : 短文(改行は \n と書くと反映されます)
    url  : 動画などのURL(なければ "" )
    after: URLのあとに出す一文(なければ省略)
+   links: リンクをさらに並べたいとき(なければ省略)
+          例: links: [ { label: `国内編`, url: `https://…` } ]
+   ※ 文章は ` (バッククォート)で囲まれた中だけを書き換えてください
    ============================================================ */
 const START = { year: 2026, month: 12, day: 1 };  // 1日目の日付
 
@@ -160,100 +164,112 @@ const ENTRIES = [
     after: `当時は配信も手探りだったのでちょっと接続が悪く、黒画面も多いが、楽しいのでぜひ。` },
 
   { day: 2, title: `クロノトリガー`,
-    text: `RiJ2021冬のトップバッター。\nにも関わらず走りが上手い！小ネタ解説が上手い！すり抜けが上手い！！！素晴らしい走り出し。\nフレーム技すり抜けが連発するところ好き。TAS技を人力でやるんじゃないよ。(ほめことば)`,
-    url: `https://m.youtube.com/watch?v=mI7sEwlIM0I&t=9977s` },
+    text: `RiJ2021冬のトップバッター。\nにも関わらず走りが上手い！小ネタ解説が上手い！すり抜けが上手い！！！素晴らしい走り出し。\nフレーム技すり抜けが連発するところ好き。とんでもスキップを一発成功させるシーンは激アツ。`,
+    url: `https://m.youtube.com/watch?v=mI7sEwlIM0I` },
 
-  { day: 3, title: `FF10`,
-    text: `長時間の深夜ラジオ枠。走者解説ともに9時間喋り続けているが、スキップ不可ムービーで適宜休憩を入れてくれるのでこちらも安心。\nというか始終物腰が丁寧で安心感がすごい。\n走者解説から「このシーン好きなんですよね」が出るRTAは名作。\n7時間乱数調整を微調整しつつ維持するのはさすがに狂気だよ……`,
-    url: `` },
+  { day: 3, title: `ペルソナ4ゴールデン`,
+    text: `深夜ラジオ枠。 終盤の(RTA的に)激ヤバ展開について「このゲームってほんっとーーーに最高でぇ……」と言いながら再挑戦する姿は涙なしには見られない。あんなに長時間プレイしてあの仕打ちなのに、走者解説ともに暴言が出ないのがすごく好き。`,
+    url: `https://youtu.be/78kVdzaEccw?si=-teSTROTi10_lT1e` },
 
-  { day: 4, title: `ドラクエ4`,
-    text: `信じられない技！できちゃった走者！応募する走者！！本番で20分間トークで場をつなぐ解説！\nあと10回であきらめましょう、そう言った直後に成功するのはさすがに大感動なのでぜひ頭から成功するところまで見てほしい。その後のムチャクチャな進行も始終面白い。`,
-    url: `` },
+  { day: 4, title: `ドラゴンクエストIV 導かれし者たち`,
+    text: `信じられない技！できちゃった走者！応募する走者！！本番で20分間トークで場をつなぐ解説！\nあと10回であきらめましょう、そう言った直後に大技を成功させるのはさすがに大感動なのでぜひ冒頭から成功するところまで見てほしい。\nその後の案の定ムチャクチャな進行も始終面白い。`,
+    url: `https://youtu.be/ctXsPly4oZk?si=YMyB0w3vVpBoAcNZ` },
 
-  { day: 5, title: `街へいこうよどうぶつの森`,
-    text: `2019年、RiJが最初に大きく話題になった回。これ以降インタビュー記事が増えたなって印象。なんだよハイスピードスローライフって……\n地味に走者方の誕生日被りが判明するシーンもある。そんなことあるんだ。(おめでとう！)`,
-    url: `` },
+  { day: 5, title: `ブレス オブ ファイアV ドラゴンクォーター`,
+    text: `我らがRiJの主催もかさんがバックアップとして急遽走った回。信じられない低確率を引きまくりながらも凄まじい辛勝を遂げるのはもう"持ってる"としか思えない。短めなのでサクッと観るのにアリ。`,
+    url: `https://youtu.be/83BaK3NS4tU?si=WklaqoBaNe30dKXs` },
 
   { day: 6, title: `ゼノギアス`,
     text: `長時間ラジオ枠。ゲームの裏話にかなり突っ込んでくれて大変よろしい\n終盤に突然発生した新しいバグにもめげず完走する姿は必見。他にも知らんそんなの……というゲーム内外の知識がどんどん出てくるのでゼノギアスが好きな方はぜひ観てほしい。\nいいゲームだよね……\nいい……`,
+    url: `https://youtu.be/SrKi6WsZH74?si=1gjyjYVzsmGdrpkY` },
+
+  { day: 7, title: `ファイナルファンタジーVII インターナショナル for PC`,
+    text: `二時間切るってどういうこと!?からのそんな終わり方するの!?\n走者解説のたいへん愉快なトークにくわえ、ミッドガルを出るなりとんでもない飛び方をしていくので必見。`,
+    url: `https://www.youtube.com/watch?v=fVuzUKmwLlg` },
+
+  { day: 8, title: `ドラゴンクエストVIII 空と海と大地と呪われし姫君`,
+    text: `ヤンガスが壁をすり抜け異空間を走り回るとあら不思議、目的地に到着しているのである！ 空も海も大地です。\nこちらも長時間のため深夜ラジオ枠。のんびり聴けてよろしい。`,
+    url: `https://www.youtube.com/watch?v=oMTyaheXFY4` },
+
+  // ★ 9日目はまだ空っぽでした。書けたら下の title / text / url を差し替えてください
+  { day: 9, title: `準備中`,
+    text: `この日の回はもうすぐ公開されます。`,
     url: `` },
 
-  { day: 7, title: `ジオゲッサー`,
-    text: `ハイスピード特定ライフ！！\n写真ひとつで恐ろしく狭い範囲の地域が割り出せる恐怖をみんなも味わおう。\n国外編は知らん知識がドカドカ出てくるのも見どころ。ポールや標識って世界共通じゃないんだね……`,
-    url: `` },
+  { day: 10, title: `FINAL FANTASY X HD Remaster`,
+    text: `長時間の深夜ラジオ枠。走者解説ともに9時間喋り続けているが、スキップ不可ムービーで適宜休憩を入れてくれるのでこちらも安心。\nというか始終物腰が丁寧で安心感がすごい。大きなスキップを4つとも決めていくし祈り子の歌も歌っていく。\n走者解説から「このシーン好きなんですよね」が出るRTAは名作。`,
+    url: `https://www.youtube.com/watch?v=YvSOr3NPpTA` },
 
-  { day: 8, title: `FF10-2`,
-    text: `走者解説が主人公からめちゃくちゃに説教を食らう神回。劇中の言葉がRTA走者にそんなに刺さることあるんだ……`,
-    url: `` },
-
-  { day: 9, title: `ブレスオブファイア5`,
-    text: `我らがRiJの主催もかさんがバックアップとして急遽走った回。信じられない低確率を引きまくりながらも凄まじい辛勝を遂げるのはもう"持ってる"としか思えない。短めなのでサクッと観るのもアリ。`,
-    url: `` },
-
-  { day: 10, title: `ドラクエ8`,
-    text: `ヤンガスが壁をすり抜け異空間を走り回るとあら不思議、目的地に到着しているのである！ 誰が言ったか空も海も大地。\nこちらも長時間のため深夜ラジオ枠。のんびり聴けてよろしい。`,
-    url: `` },
-
-  { day: 11, title: `P4G`,
-    text: `深夜ラジオ枠。 終盤の(RTA的に)激ヤバ展開について「このゲームってほんっとーーーに最高でぇ……」と言いながら再挑戦する姿は涙なしには見られない。あんなに長時間プレイしてあの仕打ちなのに、走者解説ともに暴言が出ないのがすごく好き。`,
-    url: `` },
+  { day: 11, title: `FF10-2`,
+    text: `2025の大トリラン。\n走者解説がその戦法を主人公からめちゃくちゃに説教を食らう神回。劇中の言葉がRTA走者にそんなに刺さることあるんだ……\nご万人が見守る走者の生歌熱唱シーンもあるぞ!`,
+    url: `https://www.youtube.com/watch?v=QMoHLKrb1Wk` },
 
   { day: 12, title: `ゼルダの伝説 風のオカリナ`,
-    text: `スマブラのお試しプレイは5分しかない！ならば5分でクリアしちゃおう。\n5分で！！！！？？？？\n時オカRTAは総じて狂気であるが(ほめことば)、5分以内でスタッフロールはさすがに理解を越えすぎ。しかも4人並走なので同時に4回クリアされている。もう何？`,
-    url: `` },
+    text: `スマブラのお試しプレイは5分しかない！ならば5分でクリアしちゃおう。\n5分で！！！！？？？？\n時オカRTAは総じて狂気であるが(ほめことば)、5分以内でスタッフロールはさすがに理解を越えすぎ。\nしかも4人並走なので同時に4回クリアされている。もう何？`,
+    url: `https://www.youtube.com/watch?v=czE_MHzADiU` },
 
   { day: 13, title: `ときめきメモリアル`,
     text: `ノイローゼを維持して容姿1桁で効率よく誘いに断られよう！！！\n藤崎詩織を攻略するための青春最速工程を走るわけだが、その道中があまりにも奇行に満ち満ちており見ごたえがすごい。\n走者の詩織愛およびときメモ愛があるのも大変良い。\n実はバックアップ枠だったのでこれがRiJにお披露目されない可能性もあった。見られてよかった。`,
-    url: `` },
+    url: `https://www.youtube.com/watch?v=maUC1GdaPR4` },
 
   { day: 14, title: `ノットトレジャーハンター`,
     text: `なんでこのゲームを走ろうと思ったんですか？？？ あまりにもユニークゲーム(走者談)。\n池田秀一や今は亡き塩沢兼人の珍演技も聴けてお得。みんなで明るく笑って見るタイプのRTA。`,
-    url: `` },
+    url: `https://youtu.be/X8jFyj_kjGM?si=SvV9ARtWY2S8opYh` },
 
-  { day: 15, title: `パリズチェイス`,
+  { day: 15, title: `Paris Chase`,
     text: `ナイスセーヌ！！！！！\n\n……レースゲームでありながら「ライバルの車をセーヌ川に突き落とせる」仕様のため、車を落とすたびにナイスセーヌとコールしていたRTA。\n走者はこれを流行らせに来ました！と宣言しており、実際これ以降のRiJでは何かを突き落とすたびにナイスセーヌのコメントであふれることになった。`,
-    url: `` },
+    url: `https://youtu.be/8wCr6cZi7p0?si=NS39eB9SOtMJI3Zk` },
 
   { day: 16, title: `電車でD`,
-    text: `笑いすぎて過呼吸なりかけた。これはそもそものゲームがオモロすぎる。\nちなみに地名が大阪すぎてそこでも面白かった。知ってる駅で夜な夜な複線ドリフトが行われていたなんて……\n観客席で(とよまな氏が自主的に)吊革を持っており、ゲーム内の電車に合わせて揺れているのがじわじわくるのでぜひでかい画面で観客席を見てほしい。`,
-    url: `` },
+    text: `笑いすぎて過呼吸になりかけた。これはそもそものゲーム(および元ネタの同人誌)がオモロすぎる。\nちなみに地名が大阪すぎてそこでも面白かった。知ってる駅で夜な夜な複線ドリフトが行われていたなんて……\n観客席で(とよまな氏が自主的に)吊革を持っていたりスーツを着たりしていて、ゲーム内の電車に合わせて揺れているのがじわじわくるのでぜひでかい画面で観客席を見てほしい。`,
+    url: `https://www.youtube.com/watch?v=p_4BXuXkbMA` },
 
   { day: 17, title: `ファイナルソード`,
-    text: `ユニークゲームゾーンの雄。脱力感があふれながらも目を離せない珍妙なワードが続々登場。`,
-    url: `` },
+    text: `ユニークゲームゾーンの雄。脱力感があふれながらも目を離せない珍妙なワードや映像が続々登場。\n一時間程度で終わるので、RTAを見てみたいというかたはまずはここから見るのもおすすめ。\nここが元ネタになったRTAネタはそこそこ見かける。`,
+    url: `https://www.youtube.com/watch?v=lfmsu1j_KWs` },
 
-  { day: 18, title: `そろそろ寿司を食べないと死ぬぜ！`,
+  { day: 18, title: `そろそろ寿司を食べないと死ぬぜ！ユニバース`,
     text: `RiJに出たことで知った作品シリーズ。(そう言うとユニークゲームゾーンは大概そうなのだが……)\n勢いのある作品だけに解説も非常〜に勢いが良い。この文量をあのスピードで喋れるその滑舌すごくないですか？`,
-    url: `` },
+    url: `https://www.youtube.com/watch?v=JmveNp_jSJ4` },
 
-  { day: 19, title: `FF7インターナショナル`,
-    text: `そんな終わり方するの！？`,
-    url: `` },
+  { day: 19, title: `ジオゲッサー`,
+    text: `ハイスピード特定ライフ！！\n写真ひとつで恐ろしく狭い範囲の地域が割り出せる恐怖をみんなも味わおう。\n国外編は知らん知識がドカドカ出てくるのも見どころ。ポールや標識って世界共通じゃないんだね……`,
+    url: ``,
+    links: [
+      { label: `国内編`, url: `https://youtu.be/LNRalb3YtSQ?si=_8Lt7trHv0Q2vdSP` },
+      { label: `世界編`, url: `https://www.youtube.com/watch?v=9Cxs2zLzG4Y` },
+    ] },
 
   { day: 20, title: `テイルズオブシンフォニア`,
-    text: `深夜ラジオ枠。悲しきRTAマシーンになってしまったァーーーッ！の元ネタはここ。解説さんのものすごいテイルズ愛にあふれており聞いてて大変楽しい。\nトークテーマ抽選箱をご用意してそれぞれに延々喋れるのってすごいことだと思うんですよね`,
-    url: `` },
+    text: `7時間にもわたる深夜ラジオ枠。悲しきRTAマシーンになってしまったァーーーッ！の元ネタはここ。\n解説さんのものすごいテイルズ愛にあふれており聞いてて大変楽しい。\nトークテーマ抽選箱をご用意して、それぞれに延々喋れるのってすごいことだと思うんですよね`,
+    url: `https://www.youtube.com/watch?v=bF_fQBUzUJk&t=2s` },
 
   { day: 21, title: `リングフィットアドベンチャー`,
-    text: `RiJ同時視聴者数が18万人に到達した回。いまだに破られてないっぽい。\n凄まじい精度で撃たれるリングコンのプッシュは必見。解説に元アナウンサーを連れてきているのも良さに拍車をかけている。`,
-    url: `` },
+    text: `RiJ同時視聴者数が18万人に到達した回。\n凄まじい精度で撃たれるリングコンのプッシュは必見。解説に元アナウンサーを連れてきているのも良さに拍車をかけている。\nアナウンサーによる名台詞がどんどん飛び出す！！`,
+    url: `https://www.youtube.com/watch?v=xJXD2BXorl4` },
 
-  { day: 22, title: `ピカチュウげんきでチュウ`,
-    text: `大好き 大好き 大好き 大嫌い(抑揚ゼロ)\n走りのために無の声を投げ続ける走者のシュールな映像は必見。`,
-    url: `` },
+  { day: 22, title: `街へいこうよどうぶつの森 第2回街森借金返済王決定戦`,
+    text: `2019年、RiJが最初に大きく話題になった回。これ以降インタビュー記事が増えたなって印象。なんだよハイスピードスローライフって……\n運ゲーなのになぜか接戦が起きる激アツRTA。\n地味に走者方の誕生日被りが判明するシーンもある。そんなことあるんだ。(おめでとう！)`,
+    url: `https://www.youtube.com/watch?v=um2VggBCcr4` },
 
   { day: 23, title: `ダンスダンスレボリューション スーパーノヴァ`,
-    text: `いわゆるショーケース枠なのだが解説のゆうだいさんと〇〇さんの喋りがとにかく勢いがあり面白い。ここから解説のゆうだいさんのファンになりました。\n陣内智則のコントに出てきそうな珍妙無茶振りお題を捌いていく走者は本当に人間なのか？？ 信じられないお題とクリアしていくヤバい画面をぜひ見届けてほしい。\nちなみにゆうだいさんは「ソロで解説しながらDDR」とかいう化け物回もある。怖い。(ほめことば)`,
-    url: `` },
+    text: `いわゆるショーケース枠なのだが解説のゆうだいさんとgahouさんの喋りがとにかく勢いがあり、また大変詳細にDDR知識を解説してくださって面白い。ここから解説のゆうだいさんのファンになりました。\n陣内智則のコントに出てきそうな珍妙無茶振りお題を捌いていく走者は本当に人間なのか？？ 信じられないお題とクリアしていくヤバい画面をぜひ見届けてほしい。`,
+    url: `https://www.youtube.com/watch?v=nQUHlZ7d0nA`,
+    after: `ちなみにゆうだいさんは「ソロで解説しながらDDR」とかいう化け物回もある。怖い。(ほめことば)`,
+    links: [
+      { url: `https://www.youtube.com/watch?v=mInFqN0GIOg` },
+    ] },
 
-  { day: 24, title: `サイレントヒル`,
-    text: `合唱%、良すぎる。`,
-    url: `` },
+  { day: 24, title: `ドラゴンクエスト3 そして伝説へ…`,
+    text: `ホ ッ ト プ レ ー ト R T A そして焼肉へ…\n解説はもう動画と当時の記事に任せるとして、ホットプレートがトレンド入りし大きく話題になった回。\n記録出して食う肉はうめえなあ！！！！`,
+    url: `https://www.youtube.com/watch?v=gelqkGcFVHk`,
+    links: [
+      { label: `ねとらぼのまとめ`, url: `https://nlab.itmedia.co.jp/cont/articles/3314177/` },
+    ] },
 
   { day: 25, title: `ゼルダの伝説 ブレスオブザワイルド`,
-    text: `ゼル伝はRTAの花形だと個人的に思っているのだが、こちらは走者たちすべての叡智の結集たるランが見られるスーパースピードプレイ。\nブレワイは数回登場しているが、出場するたびに新しい技術が見られ、オフラインアップデートに事欠かない。世界は広いぜ……`,
-    url: `` },
+    text: `ゼル伝はRTAの花形だと個人的に思っているのだが、こちらは走者たちすべての叡智の結集たるランが見られるスーパースピードプレイ。2019大トリなのもあり非常に盛り上がった。\nブレワイはRiJに何度か登場しているが、出場するたびに新しい技術が見られ、オフラインアップデートに事欠かない。世界は広いぜ……`,
+    url: `https://youtu.be/5Xpd3Fa3p04?si=f7bHRB4jEDzk9OKe` },
 ];
 
 // 25日目に一緒に出る「おわりに」
@@ -330,6 +346,21 @@ const OUTRO = {
     tocList.appendChild(li);
   }
 
+  // リンク1行(ラベルがあれば前に付ける)
+  function makeLinkRow(url, label) {
+    const row = document.createElement("div");
+    row.className = "linkrow";
+    if (label) row.appendChild(document.createTextNode(label + " "));
+    const l = document.createElement("a");
+    l.className = "link";
+    l.href = url;
+    l.target = "_blank";
+    l.rel = "noopener noreferrer";
+    l.textContent = url;
+    row.appendChild(l);
+    return row;
+  }
+
   function addCard(opts) {
     const art = document.createElement("article");
     art.className = "card day" + (opts.outro ? " outro" : "");
@@ -353,21 +384,18 @@ const OUTRO = {
     p.textContent = opts.text;
     art.appendChild(p);
 
-    if (opts.url) {
-      const l = document.createElement("a");
-      l.className = "link";
-      l.href = opts.url;
-      l.target = "_blank";
-      l.rel = "noopener noreferrer";
-      l.textContent = opts.url;
-      art.appendChild(l);
-    }
+    if (opts.url) art.appendChild(makeLinkRow(opts.url));
+
     if (opts.after) {
       const p2 = document.createElement("p");
       p2.className = "after";
       p2.textContent = opts.after;
       art.appendChild(p2);
     }
+
+    (opts.links || []).forEach(k => {
+      if (k && k.url) art.appendChild(makeLinkRow(k.url, k.label));
+    });
 
     const top = document.createElement("div");
     top.className = "totop";
@@ -390,7 +418,7 @@ const OUTRO = {
     addToc("day" + e.day, e.day);
     addCard({
       id: "day" + e.day, badge: e.day, title: e.title,
-      date: fmt(dateOf(e.day)), text: e.text, url: e.url, after: e.after,
+      date: fmt(dateOf(e.day)), text: e.text, url: e.url, after: e.after, links: e.links,
     });
   });
 })();
